@@ -600,7 +600,7 @@ package body HAC_Sys.Parser.Helpers is
         Error
           (CD,
            err_not_yet_implemented,
-           "positional association",
+           "named association (in this context)",
            severity => major);
       else
         Error (CD, err_undefined_identifier, A2S (ID_Copy), severity => major);
