@@ -29,5 +29,9 @@ procedure Tree is
   end Contents;
 
 begin
-  Contents (+".", +"");
+  if Argument_Count > 0 then
+    Contents (Argument (1), +"");
+  else
+    Contents (+".", +"");
+  end if;
 end Tree;

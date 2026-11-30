@@ -1,7 +1,7 @@
-with HAT;
+with HAT, Interfaces;
 
 procedure Dir is
-  use HAT;
+  use HAT, Interfaces;
 
   function Nice_Date (t1 : Time; with_intraday : Boolean) return VString is
     day_secs, day_mins : Integer;
@@ -36,23 +36,32 @@ procedure Dir is
   search    : Search_Type;
   filter    : constant Filter_Type := (others => True);
   dir_entry : Directory_Entry_Type;  --  Result of the search.
-
+  files     : Natural := 0;
+  dirs      : Natural := 0;
+  total     : Integer_64 := 0;
 begin
-  Put_Line (" Directory of " & Current_Directory);
-  Start_Search (search, ".", "*", filter);
+  if Argument_Count > 0 then
+    Put_Line (" Directory of " & Argument (1));
+    Start_Search (search, Argument (1), "*", filter);
+  else
+    Put_Line (" Directory of " & Current_Directory);
+    Start_Search (search, ".", "*", filter);
+  end if;
   while More_Entries (search) loop
     Get_Next_Entry (search, dir_entry);
 
     Put (Nice_Date (Modification_Time (dir_entry), True) & "   ");
 
     case Kind (dir_entry) is
-      when Directory     => Put ("      <DIR>           ");
-      when Ordinary_File => Put (Size (dir_entry)); Put ("  ");
-      when Special_File  => Put (Size (dir_entry)); Put (" *");
+      when Directory     => Put ("      <DIR>           ");     dirs  := dirs + 1;
+      when Ordinary_File => Put (Size (dir_entry)); Put ("  "); files := files + 1; total := total + Size (dir_entry);
+      when Special_File  => Put (Size (dir_entry)); Put (" *"); files := files + 1; total := total + Size (dir_entry);
     end case;
 
     Put_Line (Simple_Name (dir_entry));
   end loop;
   End_Search (search);
+  Put_Line (+"   " & files & " files, total:" & total'Image & " bytes");
+  Put_Line (+"   " & dirs & " directories");
 
 end Dir;
