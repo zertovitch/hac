@@ -295,6 +295,8 @@ procedure All_Silent_Tests is
     Launch_AoC (+"2025", +"10", +"7");                            --  Factory
     Launch_AoC (+"2025", +"11", +"423 333657640517376");          --  Reactor
     --
+    Launch_AoC (+"2026", +"01", +"261880080 80366627");       --  Dusty Shed
+    --
     New_Line (2);
     New_Line;
     Put_Line ("----> Done.");
