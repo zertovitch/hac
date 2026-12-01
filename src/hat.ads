@@ -492,18 +492,14 @@ package HAT is
   procedure Rename (Old_Name : VString; New_Name : VString);
 
   subtype Search_Type          is Ada.Directories.Search_Type;
-  subtype File_Kind            is Ada.Directories.File_Kind;
-  Directory     : constant File_Kind := Ada.Directories.Directory;
-  Ordinary_File : constant File_Kind := Ada.Directories.Ordinary_File;
-  Special_File  : constant File_Kind := Ada.Directories.Special_File;
-  subtype Filter_Type          is Ada.Directories.Filter_Type;
+  type File_Kind               is new Ada.Directories.File_Kind;
+  type Filter_Type             is array (File_Kind) of Boolean;
   subtype Directory_Entry_Type is Ada.Directories.Directory_Entry_Type;
 
   procedure Start_Search (Search    : in out Search_Type;
                           Directory : in String;
                           Pattern   : in String;
-                          Filter    : in Filter_Type)  --  NB: without default value
-  renames Ada.Directories.Start_Search;
+                          Filter    : in Filter_Type);  --  NB: without default value
 
   procedure Start_Search (Search    : in out Search_Type;
                           Directory : in VString;
@@ -530,7 +526,7 @@ package HAT is
 
   function Simple_Name (Directory_Entry : Directory_Entry_Type) return VString;
   function Full_Name (Directory_Entry : Directory_Entry_Type) return VString;
-  function Kind (Directory_Entry : Directory_Entry_Type) return File_Kind renames Ada.Directories.Kind;
+  function Kind (Directory_Entry : Directory_Entry_Type) return File_Kind;
   function Size (Directory_Entry : Directory_Entry_Type) return Interfaces.Integer_64;
   function Modification_Time (Directory_Entry : Directory_Entry_Type) return Ada.Calendar.Time
     renames Ada.Directories.Modification_Time;

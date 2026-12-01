@@ -6,7 +6,7 @@ procedure PDF_Hello is
 
   pdf : PDF_Out_File;
 
-  c1, c2, black : Color_Type;
+  c1, c2 : Color_Type;
 
 begin
   Create (pdf, +"hello.pdf");

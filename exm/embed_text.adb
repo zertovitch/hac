@@ -41,7 +41,7 @@ begin
   case output is
     when hac      =>
       Put_Line (f2, "    use HAT;");
-    when full_ada => 
+    when full_ada =>
       Put_Line (f2, "    use Ada.Strings.Unbounded;");
       Put_Line (f2, "    function ""+"" (S : String) return Unbounded_String renames To_Unbounded_String;");
   end case;

@@ -58,7 +58,7 @@ procedure Koch_Curve is
       Author (Doc, +"Niels Fabian Helge von Koch");
       Subject (Doc, +"Koch snowflake curve with recursion level" & Level_Type'Image (Level));
       Keywords (Doc, +"Koch, snowflake, curve, fractal");
-      Set_A4_portrait (My_Layout);
+      Set_A4_Portrait (My_Layout);
       Page_Setup (Doc, My_Layout);
       My_Margins.left   := cm_2_5;
       My_Margins.right  := one_cm;

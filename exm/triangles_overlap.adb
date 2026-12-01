@@ -1,3 +1,5 @@
+--  Rosetta Code example.
+--
 --  https://rosettacode.org/wiki/Determine_if_two_triangles_overlap
 --  This version is adapted to HAC's Ada subset.
 
@@ -13,14 +15,14 @@ procedure Triangles_Overlap is
   type Triangle is array (Vertex) of Point;
 
   function Same_Side (A, B, M, N : Point) return Boolean is
-  
+
     function Z_of_Cross_Product_AB_AU (U : Point) return Real is
     begin
       return
         (B (2) - A (2)) * (U (1) - A (1)) -
         (B (1) - A (1)) * (U (2) - A (2));
     end Z_of_Cross_Product_AB_AU;
-    
+
   begin
     --  If the Z-value of AB^AM and AB^AN have the same sign, or one or both is 0,
     --  then the segment MN doesn't intersect the line containing segment AB.
@@ -45,7 +47,7 @@ procedure Triangles_Overlap is
 
   function Overlap (t1, t2 : Triangle) return Boolean is
   begin
-    return In_Side (t1, t2) and then In_Side (t2, t1);
+    return In_Side (t1, t2) and then In_Side (t1 => t2, t2 => t1);
   end Overlap;
 
   procedure To_Triangle (r1, r2, r3, r4, r5, r6 : Real; t : out Triangle) is
@@ -60,7 +62,7 @@ procedure Triangles_Overlap is
 
   procedure Show (T1, T2 : Triangle) is
   begin
-    Put_Line (Boolean'Image (Overlap (T1, T2)));  --  !!  Overlap (T1, T2)'Image not accepted by HAC ??
+    Put_Line (Overlap (T1, T2));
   end Show;
 
   t1, t2 : Triangle;

@@ -145,7 +145,7 @@ procedure Test is
     end loop;
   end Test_multi_arrays;
 
-  Twenty : constant := 20;
+  Twenty : constant Integer := 20;
   Ten_point_one : constant := 10.1;
   c : Character;
   --  ABCDEFGHIJKLMNOPQRSTUVWXYZ: Character; -- Testing a long identifier
@@ -241,7 +241,7 @@ begin
   Put_Line ("Do_0: output 54321");
   Do_0; Put (x_glob); New_Line;
   Put_Line ("6-3+2 = 5");
-  Put (6 - 3 + 2); New_Line;
+  Put (Integer (6 - 3 + 2)); New_Line;
   --
   Do_1 (123);
   Do_1_param_in_out (x_glob);

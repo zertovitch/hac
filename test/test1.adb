@@ -12,7 +12,7 @@ procedure Test1 is
   --  Declarations
 
   Ten : constant Integer := 10;     -- Integer    (*  test  *)
-  Twenty : constant  := 20;
+  Twenty : constant  Integer := 20;
   Zwanzig : Integer;
   Ten_plus_0_Point_One : constant := 10.1;        -- Real
   CA : constant  Character := 'A';          -- Character
@@ -190,7 +190,7 @@ begin
   New_Line;   Put_Line ("FUNCTION and PROCEDURE Check");
   Put ("   compare 10 to 20 ");  IComp (Ten, Twenty);
   Put ("   compare 20 to 10 ");  IComp (Twenty, Ten);
-  Put (Ten);  Put (5);  Put ("     ADD = "); Put (Add (Ten, 5)); New_Line;
+  Put (Ten);  Put (Integer (5));  Put ("     ADD = "); Put (Add (Ten, 5)); New_Line;
   New_Line;
 
   Put_Line ("IF and BOOLEAN Check");

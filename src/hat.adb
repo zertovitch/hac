@@ -833,9 +833,9 @@ package body HAT is
   end Exists;
 
   function Directory_Exists (Name : String) return Boolean is
-    use Ada.Directories;
+    use type Ada.Directories.File_Kind;
   begin
-    return Exists (Name) and then Kind (Name) = Directory;
+    return Ada.Directories.Exists (Name) and then Ada.Directories.Kind (Name) = Ada.Directories.Directory;
   end Directory_Exists;
 
   function Directory_Exists (Name : VString) return Boolean is
@@ -844,9 +844,9 @@ package body HAT is
   end Directory_Exists;
 
   function File_Exists (Name : String) return Boolean is
-    use Ada.Directories;
+    use type Ada.Directories.File_Kind;
   begin
-    return Exists (Name) and then Kind (Name) = Ordinary_File;
+    return Ada.Directories.Exists (Name) and then Ada.Directories.Kind (Name) = Ada.Directories.Ordinary_File;
   end File_Exists;
 
   function File_Exists (Name : VString) return Boolean is
@@ -868,6 +868,15 @@ package body HAT is
   begin
     Rename (VStr_Pkg.To_String (Old_Name), VStr_Pkg.To_String (New_Name));
   end Rename;
+
+  procedure Start_Search (Search    : in out Search_Type;
+                          Directory : in String;
+                          Pattern   : in String;
+                          Filter    : in Filter_Type)
+  is
+  begin
+    Ada.Directories.Start_Search (Search, Directory, Pattern, Ada.Directories.Filter_Type (Filter));
+  end Start_Search;
 
   procedure Start_Search (Search    : in out Search_Type;
                           Directory : in VString;
@@ -901,6 +910,9 @@ package body HAT is
 
   function Full_Name (Directory_Entry : Directory_Entry_Type) return VString is
   (+Ada.Directories.Full_Name (Directory_Entry));
+
+  function Kind (Directory_Entry : Directory_Entry_Type) return File_Kind is
+  (File_Kind (Ada.Directories.Kind (Directory_Entry)));
 
   function Size (Directory_Entry : Directory_Entry_Type) return Interfaces.Integer_64 is
   (Interfaces.Integer_64 (Ada.Directories.Size (Directory_Entry)));
