@@ -12,7 +12,6 @@ with HAT;
 
 with Ada.Characters.Handling,
      Ada.Command_Line,
-     Ada.Directories,
      Ada.Exceptions,
      Ada.IO_Exceptions;
 
@@ -371,9 +370,9 @@ package body HAC_Sys.PCode.Interpreter is
               Directory => Top_M_4_Item.V,
               Pattern   => Top_M_3_Item.V,
               Filter    =>
-                (Ada.Directories.Directory     => Top_M_2_Item.I /= 0,
-                 Ada.Directories.Ordinary_File => Top_M_1_Item.I /= 0,
-                 Ada.Directories.Special_File  => Top_Item.I /= 0));
+                (HAT.Directory     => Top_M_2_Item.I /= 0,
+                 HAT.Ordinary_File => Top_M_1_Item.I /= 0,
+                 HAT.Special_File  => Top_Item.I /= 0));
 
         when SP_End_Search   =>
           Check_Discriminant_Type (ND.S (Defs.Index (Top_Item.I)), Defs.Search_Types);

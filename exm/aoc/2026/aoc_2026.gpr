@@ -29,7 +29,8 @@ project AoC_2026 is
    AoC_Styles_Checks : AoC_Styles_Checks_Type := external ("AoC_Styles_Checks", "Level_1");
 
    for Main use
-     ("aoc_2026_01.adb");
+     ("aoc_2026_02.adb",
+      "aoc_2026_01.adb");
    
    case AoC_Build_Mode is
       when "Debug" =>
