@@ -297,6 +297,7 @@ procedure All_Silent_Tests is
     --
     Launch_AoC (+"2026", +"01", +"261880080 80366627");       --  Dusty Shed
     Launch_AoC (+"2026", +"02", +"3840 6493");                --  Fulminating Farmland
+    Launch_AoC (+"2026", +"03", +"264");                      --  Foggy Forest
     --
     New_Line (2);
     New_Line;

@@ -47,27 +47,22 @@ procedure AoC_2026_02 is
     wp ('v') := 6;
   end Read_Data;
 
-  function Run (p : Prog_Type) return Natural is
-    d : Natural := 0;
+  procedure Do_Part_1 is
+    total : Natural := 0;
     cr, nw : Positive;
   begin
     cr := 1;
-    for i in p'Range loop
-      nw := wp (p (i));
+    for i in prog'Range loop
+      nw := wp (prog (i));
       if nw > cr then
         --  E.g. 2 to 3.
-        d := d + nw - cr;
+        total := total + nw - cr;
       else
-        d := d + 6 + nw - cr;
+        total := total + 6 + nw - cr;
       end if;
       cr := nw;
     end loop;
-    return d;
-  end Run;
-
-  procedure Do_Part_1 is
-  begin
-    r (part_1) := +"" & Run (prog);
+    r (part_1) := +"" & total;
   end Do_Part_1;
 
   procedure Do_Part_2 is
@@ -75,16 +70,19 @@ procedure AoC_2026_02 is
     avail : array (1 .. 6) of Boolean := (others => False);
     w : Positive;
     total : Natural := 0;
-    cr, nw : Positive;
+    cr : Positive;
     to_do : Natural := 0;
     d, d_max : Natural;
     w_max : Positive;
+
   begin
+
     for i in prog'Range loop
       w := wp (prog (i));
       stats (w) := stats (w) + 1;
       avail (w) := True;
     end loop;
+
     for x in avail'Range loop
       if avail (x) then
         to_do := to_do + 1;
@@ -94,11 +92,10 @@ procedure AoC_2026_02 is
     cr := 1;
     while to_do > 0 loop
 
+      --  Find, for all available nw's, the longest jump from cr to nw.
       d_max := 0;
-
-      for i in avail'Range loop
-        if avail (i) then
-          nw := i;
+      for nw in avail'Range loop
+        if avail (nw) then
           if nw > cr then
             --  E.g. 2 to 3.
             d := nw - cr;
@@ -112,14 +109,17 @@ procedure AoC_2026_02 is
         end if;
       end loop;
 
-      --  Do waypoint w_max all at once
+      --  Do all waypoints of kind w_max at once.
+      --  First, the jump is d_max, then 6, 6, 6, 6, ...
       total := total + d_max + (stats (w_max) - 1) * 6;
       avail (w_max) := False;
       to_do := to_do - 1;
 
       cr := w_max;
     end loop;
+
     r (part_2) := +"" & total;
+
   end Do_Part_2;
 
   compiler_test_mode : constant Boolean := Argument_Count >= 1;
