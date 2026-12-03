@@ -45,51 +45,65 @@ procedure AoC_2026_03 is
 
   procedure Do_Part (part : Part_Type) is
     s : Natural := 0;
-    i2, j2, i3, j3, i4, j4 : Integer;
+    i2, j2, i4, j4, i3, j3 : Integer;
     rot_max : Natural;
     display : array (1 .. n, 1 .. n) of Character;
   begin
-    
+
     case part is
       when part_1 => rot_max := 0;
       when part_2 => rot_max := n - 1;
     end case;
-    
-    for i in 1 .. n - 1 loop
-      for j in 1 .. n - 1 loop
-        if map (i, j) = '#' then  --  Tree in top-left corner
+
+    --  Unrotated:
+    --
+    --    p1--p2
+    --    |    |
+    --    |    |
+    --    p4--p3
+    --
+    --  Then: p1 shifted right, p2 down, p4 left, p3 up.
+    --  Then: All points shifted left so p1 is the original p1.
+
+    for i1 in 1 .. n - 1 loop
+      for j1 in 1 .. n - 1 loop
+        if map (i1, j1) = '#' then  --  Tree in top-left corner
           for size in 1 .. n - 1 loop
             for rot in 0 .. rot_max loop
-              i2 := i        + rot;
-              j2 := j + size - rot;
-              if i2 <= n and then j2 in 1 .. n and then map (i2, j2) = '#' then
-                i3 := i + size - rot;
-                j3 := j        - rot;
-                if i3 in 1 .. n and then j3 in 1 .. n and then map (i3, j3) = '#' 
-                  and then (i3 > i or else j3 > j)  --  Avoid (i3, j3) becoming top-left (-> multiple counting)
-                then
-                  i4 := i + size;
-                  j4 := j + size - 2 * rot;
-                  if i4 <= n and then j4 in 1 .. n and then map (i4, j4) = '#' then
-                    s := s + 1;
-                    if verbosity > 0 and then rot > 0 then
-                      Put_Line
-                        (+"(" & i  & "," & j & "), " &
-                          "(" & i2 & "," & j2 & "), " &
-                          "(" & i3 & "," & j3 & "), " &
-                          "(" & i4 & "," & j4 & "), size = " & size & ", rot = " & rot);
+              i2 := i1 + rot;
+              if i2 <= n then
+                j2 := j1 + size - rot;
+                if j2 in 1 .. n and then map (i2, j2) = '#' then
+                  i4 := i1 + size - rot;
+                  j4 := j1        - rot;
+                  if i4 in 1 .. n and then j4 in 1 .. n and then map (i4, j4) = '#'
+                    --  Avoid p4 = (i4, j4) becoming a top-left point (-> multiple counting)
+                    --  Only p4 can, because of both subtractions (... - rot).
+                    and then (i4 > i1 or else j4 > j1)
+                  then
+                    i3 := i1 + size;
+                    j3 := j1 + size - 2 * rot;
+                    if i3 <= n and then j3 in 1 .. n and then map (i3, j3) = '#' then
+                      s := s + 1;
                       if verbosity > 0 and then rot > 0 then
-                        display := (others => (others => '.'));
-                        display (i,  j)  := '#';
-                        display (i2, j2) := '#';
-                        display (i3, j3) := '#';
-                        display (i4, j4) := '#';
-                        for i in 1 .. n loop
-                          for j in 1 .. n loop
-                            Put (display (i, j));
+                        Put_Line
+                          (+"(" & i1 & "," & j1 & "), " &
+                            "(" & i2 & "," & j2 & "), " &
+                            "(" & i3 & "," & j3 & "), " &
+                            "(" & i4 & "," & j4 & "), size = " & size & ", rot = " & rot);
+                        if verbosity > 1 then
+                          display := (others => (others => '.'));
+                          display (i1, j1) := '#';
+                          display (i2, j2) := '#';
+                          display (i3, j3) := '#';
+                          display (i4, j4) := '#';
+                          for i in 1 .. n loop
+                            for j in 1 .. n loop
+                              Put (display (i, j));
+                            end loop;
+                            New_Line;
                           end loop;
-                          New_Line;
-                        end loop;                        
+                        end if;
                       end if;
                     end if;
                   end if;
@@ -100,7 +114,7 @@ procedure AoC_2026_03 is
         end if;
       end loop;
     end loop;
-    
+
     r (part) := +"" & s;
   end Do_Part;
 
@@ -124,4 +138,4 @@ begin
     --  Part 1: validated by AoC: 264.
     --  Part 2: validated by AoC: 941.
   end if;
-end;
+end AoC_2026_03;
