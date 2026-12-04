@@ -55,6 +55,19 @@ procedure AoC_2026_03_B is
     di, dj : Integer;
     i1, j1, i2, j2, i3, j3, i4, j4 : Integer;
   begin
+
+    --     *-=di-<T1>-----dj:=----*
+    --     |                      |
+    --     |                    di:=
+    --     =dj                    |
+    --     |                    <T2>
+    --     |                      |
+    --    <T4>                    |
+    --     |                     =dj
+    --     =di                    |
+    --     |                      |
+    --     *-----=dj-----<T3>-=di-*
+
     for t1 in 1 .. top - 1 loop
       for t2 in t1 + 1 .. top loop
         i1 := list_i (t1);
@@ -64,7 +77,7 @@ procedure AoC_2026_03_B is
           j1 := list_j (t1);
           j2 := list_j (t2);
           dj := j2 - j1;
-          if dj > 0 then  --  Avoid multiple-counting.
+          if dj > 0 then  --  Avoid multiple-counting (if dj <= 0, T4 becomes top-left and has been seen as T1).
             di := i2 - i1;
             --  We construct trees 3 and 4, completing a square.
             i3 := i2 + dj;
