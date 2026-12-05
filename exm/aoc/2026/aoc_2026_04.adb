@@ -26,7 +26,6 @@ procedure AoC_2026_04 is
   --  input_name : constant VString := +"mini";
   input_name : constant VString := +"aoc_2026_04";
 
-  --  r : array (Part_Type) of Integer;
   r : array (Part_Type) of VString;
 
   type Colour is (unknown, red, orange, yellow, green, blue, violet);
@@ -41,21 +40,6 @@ procedure AoC_2026_04 is
   function Min_Reprint_Cost (bc : Bar_Code) return Natural is
     i_code, i_pat : Positive;
 
-    procedure Start (len_pat : Positive) is
-    begin
-      i_code := len_pat + 1;
-      i_pat := 1;
-    end Start;
-
-    procedure Continue (len_pat : Positive) is
-    begin
-      i_code := i_code + 1;
-      i_pat := i_pat + 1;
-      if i_pat > len_pat then
-        i_pat := 1;
-      end if;
-    end Continue;
-
     pat : Bar_Code_Array;
     match : Boolean;
   begin
@@ -68,22 +52,28 @@ procedure AoC_2026_04 is
       end loop;
 
       match := True;
-      Start (len_pat);
+      i_code := len_pat + 1;
+      i_pat := 1;
+
       while i_code <= bc.len loop
         if bc.c (i_code) = unknown then
           --  Don't care.
-          Continue (len_pat);
+          null;
         elsif pat (i_pat) = unknown then
           --  We have to use a known colour in that place in the pattern.
           pat (i_pat) := bc.c (i_code);
-          --  Pattern has changed, we have to restart the matching:
-          Start (len_pat);
         elsif pat (i_pat) = bc.c (i_code) then
           --  Matches so far.
-          Continue (len_pat);
+          null;
         else
           match := False;
           exit;
+        end if;
+
+        i_code := i_code + 1;
+        i_pat := i_pat + 1;
+        if i_pat > len_pat then
+          i_pat := 1;
         end if;
       end loop;
 

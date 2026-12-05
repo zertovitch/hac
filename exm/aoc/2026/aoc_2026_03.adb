@@ -77,8 +77,8 @@ procedure AoC_2026_03 is
                   i4 := i1 + size - rot;
                   j4 := j1        - rot;
                   if i4 in 1 .. n and then j4 in 1 .. n and then map (i4, j4) = '#'
-                    --  Avoid p4 = (i4, j4) becoming a top-left point (-> multiple-counting)
-                    --  Only p4 can, because of both subtractions (... - rot).
+                    --  Avoid p4 = (i4, j4) becoming a top-left point (-> double-counting)
+                    --  Only p4 can cause this issue, because of both subtractions (... - rot).
                     and then (i4 > i1 or else j4 > j1)
                   then
                     i3 := i1 + size;

@@ -300,6 +300,7 @@ procedure All_Silent_Tests is
     Launch_AoC (+"2026", +"03",   +"264");                    --  Foggy Forest
     Launch_AoC (+"2026", +"03_b", +"264 941");                --  Foggy Forest - variant solution
     Launch_AoC (+"2026", +"04",   +"8148 1705");              --  Perilous Pier
+    Launch_AoC (+"2026", +"05",   +"26802 38501760");         --  Rhythmic Factory
     --
     New_Line (2);
     New_Line;

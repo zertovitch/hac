@@ -77,7 +77,7 @@ procedure AoC_2026_03_B is
           j1 := list_j (t1);
           j2 := list_j (t2);
           dj := j2 - j1;
-          if dj > 0 then  --  Avoid multiple-counting (if dj <= 0, T4 becomes top-left and has been seen as T1).
+          if dj > 0 then  --  Avoid double-counting (if dj <= 0, T4 becomes top-left and has been seen as a T1).
             di := i2 - i1;
             --  We construct trees 3 and 4, completing a square.
             i3 := i2 + dj;
