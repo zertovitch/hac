@@ -45,6 +45,10 @@ package AoC_Toolbox is
     x, y : Integer;
   end record;
 
+  type Point_R is record
+    x, y : HAT.Real;
+  end record;
+
   function Dist_L1 (a, b : Point) return Natural;
 
   function Dist_Max (a, b : Point) return Natural;

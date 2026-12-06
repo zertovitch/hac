@@ -27,7 +27,7 @@ procedure AoC_2026_05 is
 
   r : array (Part_Type) of Integer_64;
 
-  function X_To_Nine (number, x : Natural) return Natural is
+  function X_to_Nine (number, x : Natural) return Natural is
     res : Natural := 0;
     n : Natural := number;
     d : Natural;
@@ -46,7 +46,7 @@ procedure AoC_2026_05 is
       m := m * 10;
     end loop;
     return res;
-  end X_To_Nine;
+  end X_to_Nine;
 
   function Octal_as_Decimal (number : Natural) return Natural is
     res : Natural := 0;
@@ -95,14 +95,14 @@ procedure AoC_2026_05 is
         Try (current * 10 + 9,           buttons - 1);
         Try (current * 9,                buttons - 1);
         Try (current / 2,                buttons - 1);
-        Try (X_To_Nine (current, 1),     buttons - 1);
+        Try (X_to_Nine (current, 1),     buttons - 1);
         Try (Octal_as_Decimal (current), buttons - 1);
         Try (current / 10,               buttons - 1);
       else
         --  Input: [0->9] [5] [1->9] [oct] [*7] [bksp] [7] [*9] [/3]
-        Try (X_To_Nine (current, 0),     buttons - 1);
+        Try (X_to_Nine (current, 0),     buttons - 1);
         Try (current * 10 + 5,           buttons - 1);
-        Try (X_To_Nine (current, 1),     buttons - 1);
+        Try (X_to_Nine (current, 1),     buttons - 1);
         Try (Octal_as_Decimal (current), buttons - 1);
         Try (current * 7,                buttons - 1);
         Try (current / 10,               buttons - 1);
