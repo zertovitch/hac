@@ -1016,8 +1016,11 @@ package body HAC_Sys.Parser.Helpers is
         Handle_Variables_and_Parameters;
       end if;
 
-      if item.is_referenced or else item.entity in loop_identifier | alias then
-        --  Item is used somewhere, or is a loop identifier or an alias.
+      if item.is_referenced
+        or else (item.entity in loop_identifier | alias)
+        or else (item.entity = declared_number_or_enum_item and then item.xtyp.TYP = Enums)
+      then
+        --  Item is used somewhere, or is a loop identifier, an alias or an enumeration item.
         --  In this case, don't make a note for it.
         null;
       else
