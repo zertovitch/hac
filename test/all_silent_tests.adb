@@ -302,6 +302,7 @@ procedure All_Silent_Tests is
     Launch_AoC (+"2026", +"04",   +"8148 1705");              --  Perilous Pier
     Launch_AoC (+"2026", +"05",   +"26802 38501760");         --  Rhythmic Factory
     Launch_AoC (+"2026", +"06",   +"943 43,58");              --  Obscured Airfield
+    Launch_AoC (+"2026", +"07",   +"10976,14391");            --  Lava Flows
     --
     New_Line (2);
     New_Line;
