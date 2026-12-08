@@ -295,14 +295,15 @@ procedure All_Silent_Tests is
     Launch_AoC (+"2025", +"10", +"7");                            --  Factory
     Launch_AoC (+"2025", +"11", +"423 333657640517376");          --  Reactor
     --
-    Launch_AoC (+"2026", +"01",   +"261880080 80366627");     --  Dusty Shed
-    Launch_AoC (+"2026", +"02",   +"3840 6493");              --  Fulminating Farmland
-    Launch_AoC (+"2026", +"03",   +"264");                    --  Foggy Forest
-    Launch_AoC (+"2026", +"03_b", +"264 941");                --  Foggy Forest - variant solution
-    Launch_AoC (+"2026", +"04",   +"8148 1705");              --  Perilous Pier
-    Launch_AoC (+"2026", +"05",   +"26802 38501760");         --  Rhythmic Factory
-    Launch_AoC (+"2026", +"06",   +"943 43,58");              --  Obscured Airfield
-    Launch_AoC (+"2026", +"07",   +"10976,14391");            --  Lava Flows
+    Launch_AoC (+"2026", +"01",   +"261880080 80366627");                 --  Dusty Shed
+    Launch_AoC (+"2026", +"02",   +"3840 6493");                          --  Fulminating Farmland
+    Launch_AoC (+"2026", +"03",   +"264");                                --  Foggy Forest
+    Launch_AoC (+"2026", +"03_b", +"264 941");                            --  Foggy Forest - variant solution
+    Launch_AoC (+"2026", +"04",   +"8148 1705");                          --  Perilous Pier
+    Launch_AoC (+"2026", +"05",   +"26802 38501760");                     --  Rhythmic Factory
+    Launch_AoC (+"2026", +"06",   +"943 43,58");                          --  Obscured Airfield
+    Launch_AoC (+"2026", +"07",   +"10976,14391");                        --  Lava Flows
+    Launch_AoC (+"2026", +"08",   +"qckhtgkcntgrrkhh kgthkrqtncthkrqc");  --  Word Pass
     --
     New_Line (2);
     New_Line;

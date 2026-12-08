@@ -160,7 +160,7 @@ procedure AoC_2026_06 is
     candidate : Positive;
     p1, p2   : Point;     --  Points on the terrain
     p12, p1t : Point;     --  Points relative to p1 in terrain coordinates
-    g12, g1t : Point;     --  Points relative to p1 in grid coordinates 
+    g12, g1t : Point;     --  Points relative to p1 in grid coordinates
     id_target : Positive;
     is_example : constant Boolean := side = 3;
     scale : Real;
