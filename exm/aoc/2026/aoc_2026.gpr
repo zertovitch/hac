@@ -29,7 +29,8 @@ project AoC_2026 is
    AoC_Styles_Checks : AoC_Styles_Checks_Type := external ("AoC_Styles_Checks", "Level_1");
 
    for Main use
-     ("aoc_2026_08.adb",
+     ("aoc_2026_09.adb",
+      "aoc_2026_08.adb",
       "aoc_2026_07.adb",
       "aoc_2026_06.adb",
       "aoc_2026_05.adb",

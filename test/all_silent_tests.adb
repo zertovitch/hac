@@ -304,6 +304,7 @@ procedure All_Silent_Tests is
     Launch_AoC (+"2026", +"06",   +"943 43,58");                          --  Obscured Airfield
     Launch_AoC (+"2026", +"07",   +"10976,14391");                        --  Lava Flows
     Launch_AoC (+"2026", +"08",   +"qckhtgkcntgrrkhh kgthkrqtncthkrqc");  --  Word Pass
+    Launch_AoC (+"2026", +"09",   +"8020142987");                         --  Peaceful Parlor
     --
     New_Line (2);
     New_Line;

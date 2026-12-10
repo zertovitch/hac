@@ -65,7 +65,7 @@ procedure AoC_2026_08 is
       end if;
       --  Let f(n) be the position of last letter of construction step n.
       --  Clearly, f(n) = seed'Length + 1 + 2 + 3 + ... + n = seed'Length + (n * (n + 1)) / 2.
-      --  We want to find the smallest integer n such as pos <= f(n).
+      --  We want to find the smallest integer n such as pos <= f(n)   [1].
       --  For that, we solve x (real) such as pos = f(x).
       --  We have: pos = f(x) <= f(n).
       --  Since f is a growing function, we also have: x <= n.
@@ -78,7 +78,9 @@ procedure AoC_2026_08 is
       loop
         i := seed'Length + (n * (n + 1)) / 2 - pos;
         --  i = f(n) - pos, must be in 0 .. n-1.
-        --  We know that i < n (since: pos > f(n-1) = f(n)-n, then n > f(n)-pos = i).
+        --  We know that when n fullfils the assuption [1], then
+        --  we have i < n (since: pos > f(n-1) = f(n)-n, then n > f(n)-pos = i).
+        --  So, as soon as i >= 0, [1] is fullfilled and i is also < n.
         exit when i >= 0;
         n := n + 1;
       end loop;
@@ -124,6 +126,6 @@ begin
     Put_Line (+"Part 1: " & r (part_1));
     Put_Line (+"Part 2: " & r (part_2));
     --  Part 1: validated by AoC: qckhtgkcntgrrkhh.
-    --  Part 2: validated by AoC: .
+    --  Part 2: validated by AoC: kgthkrqtncthkrqc.
   end if;
 end AoC_2026_08;
