@@ -333,11 +333,13 @@ procedure AoC_2026_09 is
   compiler_test_mode : constant Boolean := Argument_Count >= 1;
   T0 : constant Time := Clock;
 
+  dfs_max : constant := 10;
+
 begin
   Read_Data;
 
   Do_Part_1;
-  if n <= 10 then
+  if n <= dfs_max then
     Do_Part_2;
   end if;
 
@@ -351,8 +353,10 @@ begin
   else
     Put_Line (+"Done in: " & (Clock - T0) & " seconds");
     Put_Line (+"Part 1:" & r (part_1)'Image);
-    --  Put_Line (+"Part 2:" & r (part_2)'Image);
-    --  Part 1: validated by AoC: 8020142987.
-    --  Part 2: validated by AoC: .
+    if n <= dfs_max then
+      Put_Line (+"Part 2:" & r (part_2)'Image);
+    end if;
+    --  Part 1: validated by AoC: 8020142987. Large example: 1853455.
+    --  Part 2: validated by AoC: .           Large example: 2663193.
   end if;
 end AoC_2026_09;

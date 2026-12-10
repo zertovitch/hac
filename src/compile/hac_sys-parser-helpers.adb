@@ -914,10 +914,10 @@ package body HAC_Sys.Parser.Helpers is
   end Mark_Read_and_Check_Read_before_Written;
 
   function Has_Dummy_Name (name : Alfa) return Boolean is
-  (HAT.Starts_With (name, "DUMMY") or else
-   HAT.Starts_With (name, "UNUSED") or else
-   HAT.Starts_With (name, "JUNK") or else
-   HAT.Starts_With (name, "IGNORE"));
+  (HAT.Index (name, "DUMMY") > 0 or else
+   HAT.Index (name, "UNUSED") > 0 or else
+   HAT.Index (name, "JUNK") > 0 or else
+   HAT.Index (name, "IGNORE") > 0);
 
   procedure Check_Unused_or_Uninitialized_Items
     (CD    : in out Compiler_Data;
@@ -1017,10 +1017,12 @@ package body HAC_Sys.Parser.Helpers is
       end if;
 
       if item.is_referenced
-        or else (item.entity in loop_identifier | alias)
+        or else item.entity in loop_identifier | alias
         or else (item.entity = declared_number_or_enum_item and then item.xtyp.TYP = Enums)
+        or else Has_Dummy_Name (item.name)
       then
-        --  Item is used somewhere, or is a loop identifier, an alias or an enumeration item.
+        --  Item is used somewhere, or is a loop identifier, an alias or an enumeration item,
+        --  or has "dummy" or so in its name.
         --  In this case, don't make a note for it.
         null;
       else
