@@ -1,13 +1,13 @@
 private package HAC_Sys.Parser.Attributes is
 
-  procedure Object_Attribute (
-    CD                : in out Co_Defs.Compiler_Data;
-    Level             : in     Defs.Nesting_Level;
-    FSys              : in     Defs.Symset;
-    Object_xSubtyp    : in     Co_Defs.Exact_Subtyp;
-    LC_before_Object  : in     Integer;
-    xSubtyp_of_Result :    out Co_Defs.Exact_Subtyp
-  );
+  procedure Object_Attribute
+    (CD                   : in out Co_Defs.Compiler_Data;
+     Level                : in     Defs.Nesting_Level;
+     FSys                 : in     Defs.Symset;
+     Object_xSubtyp       : in     Co_Defs.Exact_Subtyp;
+     LC_before_Object     : in     Integer;
+     xSubtyp_of_Result    :    out Co_Defs.Exact_Subtyp;
+     object_contents_read :    out Boolean);
 
   --  Subtype attributes. Ada RM ref: scalar 3.5 (10), arrays 3.6 (2)
   --

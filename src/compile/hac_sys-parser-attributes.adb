@@ -120,32 +120,39 @@ package body HAC_Sys.Parser.Attributes is
     Construct_Root (xSubtyp_of_Result, Strings_as_VStrings);
   end Image_Attribute;
 
-  procedure Object_Attribute (
-    CD                : in out Co_Defs.Compiler_Data;
-    Level             : in     Defs.Nesting_Level;
-    FSys              : in     Defs.Symset;
-    Object_xSubtyp    : in     Co_Defs.Exact_Subtyp;
-    LC_before_Object  : in     Integer;
-    xSubtyp_of_Result :    out Co_Defs.Exact_Subtyp
-  )
+  procedure Object_Attribute
+    (CD                   : in out Co_Defs.Compiler_Data;
+     Level                : in     Defs.Nesting_Level;
+     FSys                 : in     Defs.Symset;
+     Object_xSubtyp       : in     Co_Defs.Exact_Subtyp;
+     LC_before_Object     : in     Integer;
+     xSubtyp_of_Result    :    out Co_Defs.Exact_Subtyp;
+     object_contents_read :    out Boolean)
   is
     use Defs, Helpers, Errors;
     attr : Attribute;
   begin
     Which_Attribute (CD, attr);
+
     case attr is
+
       when Image =>  --  X'Image   (Ada 2022)
         Image_Attribute (CD, Object_xSubtyp, xSubtyp_of_Result);
+        object_contents_read := True;
+
       when others =>
         if Arrays_Set (Object_xSubtyp.TYP) then
           --  Forget all the code emitted for selecting the array variable.
           --  It can be a complex thing like `a (i * 2).loc_x (3)` !
           CD.LC := LC_before_Object;
           Array_Subtype_Attribute (CD, Level, FSys + RParent, Object_xSubtyp.Ref, attr, xSubtyp_of_Result);
+          object_contents_read := False;  --  Attribute like 'First, 'Last don't read the object's contents.
         else
           Error (CD, err_general_error, "attribute not defined for this object", severity => major);
         end if;
+
     end case;
+
   end Object_Attribute;
 
   procedure Subtype_Attribute

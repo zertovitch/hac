@@ -500,6 +500,7 @@ package body HAC_Sys.Parser.Expressions is
 
             procedure Process_Object_Identifier is
               LC_Mem : constant Integer := CD.LC;
+              were_object_contents_read : Boolean;
             begin
               if Selector_Symbol_Loose (CD.Sy) then  --  '.' or '(' or (wrongly) '['
                 Emit_2
@@ -539,12 +540,16 @@ package body HAC_Sys.Parser.Expressions is
                    Operand_2_Type (r.addr_size_or_val));
               end if;
 
-              if CD.Sy = Apostrophe then  --  Attribute on an object.
+              if CD.Sy = Apostrophe then
+                --  Attribute on an object.
                 In_Symbol (CD);
-                Attributes.Object_Attribute (CD, context.level, FSys_Prim, X, LC_Mem, X);
+                Attributes.Object_Attribute (CD, context.level, FSys_Prim, X, LC_Mem, X, were_object_contents_read);
               else
-                --  The variable or parameter itself, not an attribute on it, has been read.
-                --  We check that it has been even written on the way to this expression.
+                --  The object itself was read.
+                were_object_contents_read := True;
+              end if;
+
+              if were_object_contents_read then
                 Mark_Read_and_Check_Read_before_Written (CD, context, r);
               end if;
             end Process_Object_Identifier;
