@@ -700,11 +700,16 @@ package HAC_Sys.Defs is
     SF_Exists,
     SF_File_Exists,
     SF_More_Entries,
-    SF_Simple_Name_Dir_Entry,  --  possibly overloaded
-    SF_Full_Name_Dir_Entry,    --  possibly overloaded
-    SF_Kind_Dir_Entry,         --  possibly overloaded
-    SF_Size_Dir_Entry,         --  possibly overloaded
-    SF_Modification_Time_Dir_Entry,      --  possibly overloaded
+    SF_Simple_Name_Dir_Entry,            --  Simple_Name (Directory_Entry : Directory_Entry_Type)
+    SF_Simple_Name_String,               --  Simple_Name (Name : String)
+    SF_Full_Name_Dir_Entry,              --  Full_Name (Directory_Entry : Directory_Entry_Type)
+    SF_Full_Name_String,                 --  Full_Name (Name : String)
+    SF_Kind_Dir_Entry,                   --  Kind (Directory_Entry : Directory_Entry_Type)
+    SF_Kind_String,                      --  Kind (Name : String)
+    SF_Size_Dir_Entry,                   --  Size (Directory_Entry : Directory_Entry_Type)
+    SF_Size_String,                      --  Size (Name : String)
+    SF_Modification_Time_Dir_Entry,      --  Modification_Time (Directory_Entry : Directory_Entry_Type)
+    SF_Modification_Time_String,         --  Modification_Time (Name : String)
     --  Ada.Environment_Variables-like
     SF_Get_Env,
     SF_Get_VM_Variable,

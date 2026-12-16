@@ -592,10 +592,15 @@ package body HAC_Sys.PCode.Interpreter.Operators is
       when SF_File_Exists                 => Top_Item.I := Boolean'Pos (HAT.File_Exists (Top_Item.V));
       when SF_More_Entries                => Top_Item.I := Boolean'Pos (HAT.More_Entries (Top_Item.search.all));
       when SF_Simple_Name_Dir_Entry       => Top_Item   := GR_VString (HAT.Simple_Name (Top_Item.dir_entry.all));
+      when SF_Simple_Name_String          => Top_Item.V := HAT.Simple_Name (Top_Item.V);
       when SF_Full_Name_Dir_Entry         => Top_Item   := GR_VString (HAT.Full_Name (Top_Item.dir_entry.all));
+      when SF_Full_Name_String            => Top_Item.V := HAT.Full_Name (Top_Item.V);
       when SF_Kind_Dir_Entry              => Top_Item.I := HAT.File_Kind'Pos (HAT.Kind (Top_Item.dir_entry.all));
+      when SF_Kind_String                 => Top_Item.I := HAT.File_Kind'Pos (HAT.Kind (Top_Item.V));
       when SF_Size_Dir_Entry              => Top_Item.I := HAC_Integer (HAT.Size (Top_Item.dir_entry.all));
+      when SF_Size_String                 => Top_Item.I := HAC_Integer (HAT.Size (Top_Item.V));
       when SF_Modification_Time_Dir_Entry => Top_Item   := GR_Time (HAT.Modification_Time (Top_Item.dir_entry.all));
+      when SF_Modification_Time_String    => Top_Item   := GR_Time (HAT.Modification_Time (Top_Item.V));
       when SF_Get_Env                     => Top_Item   := GR_VString (HAT.Get_Env (Top_Item.V));
 
       when SF_Get_VM_Variable  =>

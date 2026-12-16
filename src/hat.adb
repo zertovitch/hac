@@ -797,6 +797,11 @@ package body HAT is
     Copy_File (VStr_Pkg.To_String (Source_Name), VStr_Pkg.To_String (Target_Name));
   end Copy_File;
 
+  function Simple_Name (Name : String) return VString  is (+Ada.Directories.Simple_Name (Name));
+  function Simple_Name (Name : VString) return VString is (+Ada.Directories.Simple_Name (-Name));
+  function Full_Name (Name : String) return VString  is (+Ada.Directories.Full_Name (Name));
+  function Full_Name (Name : VString) return VString is (+Ada.Directories.Full_Name (-Name));
+
   procedure Create_Directory (New_Directory : String) is
   begin
     Ada.Directories.Create_Directory (New_Directory);  --  Form is left as default.
@@ -827,10 +832,12 @@ package body HAT is
     Delete_File (VStr_Pkg.To_String (Name));
   end Delete_File;
 
-  function Exists (Name : VString) return Boolean is
-  begin
-    return Exists (VStr_Pkg.To_String (Name));
-  end Exists;
+  function Exists (Name : VString) return Boolean is (Exists (-Name));
+  function Kind (Name : String) return File_Kind is (File_Kind (Ada.Directories.Kind (Name)));
+  function Kind (Name : VString) return File_Kind is (File_Kind (Ada.Directories.Kind (-Name)));
+  function Size (Name : String) return File_Size is (File_Size (Ada.Directories.Size (Name)));
+  function Size (Name : VString) return File_Size is (File_Size (Ada.Directories.Size (-Name)));
+  function Modification_Time (Name : VString) return Ada.Calendar.Time is (Modification_Time (-Name));
 
   function Directory_Exists (Name : String) return Boolean is
     use type Ada.Directories.File_Kind;
@@ -914,8 +921,8 @@ package body HAT is
   function Kind (Directory_Entry : Directory_Entry_Type) return File_Kind is
   (File_Kind (Ada.Directories.Kind (Directory_Entry)));
 
-  function Size (Directory_Entry : Directory_Entry_Type) return Interfaces.Integer_64 is
-  (Interfaces.Integer_64 (Ada.Directories.Size (Directory_Entry)));
+  function Size (Directory_Entry : Directory_Entry_Type) return File_Size is
+  (File_Size (Ada.Directories.Size (Directory_Entry)));
 
   function HAC_Generic_Image (I : Abstract_Integer) return String is
     Im : constant String := Abstract_Integer'Image (I);

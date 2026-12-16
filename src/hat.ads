@@ -453,48 +453,75 @@ package HAT is
   procedure Set_VM_Variable (Name : String;  Value : VString);
   procedure Set_VM_Variable (Name : VString; Value : VString);
 
-  ----------------------------------
-  --  Ada.Directories-like stuff  --
-  ----------------------------------
+  ----------------------------------------------
+  --  Ada.Directories-like stuff  (RM: A.16)  --
+  ----------------------------------------------
+
+  --  Directory and file operations:
 
   function Current_Directory return VString;
 
   procedure Set_Directory (Directory : String) renames Ada.Directories.Set_Directory;
   procedure Set_Directory (Directory : VString);
 
-  procedure Copy_File (Source_Name : String;  Target_Name : String);
-  procedure Copy_File (Source_Name : VString; Target_Name : String);
-  procedure Copy_File (Source_Name : String;  Target_Name : VString);
-  procedure Copy_File (Source_Name : VString; Target_Name : VString);
-
   procedure Create_Directory (New_Directory : String);
   procedure Create_Directory (New_Directory : VString);
-
-  procedure Create_Path (New_Path : String);
-  procedure Create_Path (New_Path : VString);
 
   procedure Delete_Directory (Directory : String) renames Ada.Directories.Delete_Directory;
   procedure Delete_Directory (Directory : VString);
 
+  procedure Create_Path (New_Path : String);
+  procedure Create_Path (New_Path : VString);
+
+  --  (Missing: Delete_Tree)
+
   procedure Delete_File (Name : String) renames Ada.Directories.Delete_File;
   procedure Delete_File (Name : VString);
-
-  function Exists (Name : String) return Boolean renames Ada.Directories.Exists;
-  function Exists (Name : VString) return Boolean;
-  function Directory_Exists (Name : String) return Boolean;
-  function Directory_Exists (Name : VString) return Boolean;
-  function File_Exists (Name : String) return Boolean;
-  function File_Exists (Name : VString) return Boolean;
 
   procedure Rename (Old_Name : String;  New_Name : String) renames Ada.Directories.Rename;
   procedure Rename (Old_Name : VString; New_Name : String);
   procedure Rename (Old_Name : String;  New_Name : VString);
   procedure Rename (Old_Name : VString; New_Name : VString);
 
-  subtype Search_Type          is Ada.Directories.Search_Type;
-  type File_Kind               is new Ada.Directories.File_Kind;
-  type Filter_Type             is array (File_Kind) of Boolean;
+  procedure Copy_File (Source_Name : String;  Target_Name : String);
+  procedure Copy_File (Source_Name : VString; Target_Name : String);
+  procedure Copy_File (Source_Name : String;  Target_Name : VString);
+  procedure Copy_File (Source_Name : VString; Target_Name : VString);
+
+  --  File and directory name operations:
+  --  (missing from Ada.Directories : Containing_Directory, Extension, Base_Name, Compose, Name_Case_Equivalence).
+  function Simple_Name (Name : String) return VString;
+  function Simple_Name (Name : VString) return VString;
+  function Full_Name (Name : String) return VString;
+  function Full_Name (Name : VString) return VString;
+
+  --  File and directory queries:
+
+  type File_Kind is new Ada.Directories.File_Kind;
+  type File_Size is new Interfaces.Integer_64 range 0 .. Interfaces.Integer_64'Last;
+
+  function Exists (Name : String) return Boolean renames Ada.Directories.Exists;
+  function Exists (Name : VString) return Boolean;
+  function Kind (Name : String) return File_Kind;
+  function Kind (Name : VString) return File_Kind;
+  function Size (Name : String) return File_Size;
+  function Size (Name : VString) return File_Size;
+  function Modification_Time (Name : String) return Ada.Calendar.Time renames Ada.Directories.Modification_Time;
+  function Modification_Time (Name : VString) return Ada.Calendar.Time;
+
+  --  NB: Directory_Exists and File_Exists don't exist in Ada.Directories.
+  function Directory_Exists (Name : String) return Boolean;
+  function Directory_Exists (Name : VString) return Boolean;
+  function File_Exists (Name : String) return Boolean;
+  function File_Exists (Name : VString) return Boolean;
+
+  --  (Missing: Kind, Size, Modification_Time)
+
+  --  Directory searching:
+
   subtype Directory_Entry_Type is Ada.Directories.Directory_Entry_Type;
+  type Filter_Type             is array (File_Kind) of Boolean;
+  subtype Search_Type          is Ada.Directories.Search_Type;
 
   procedure Start_Search (Search    : in out Search_Type;
                           Directory : in String;
@@ -527,7 +554,7 @@ package HAT is
   function Simple_Name (Directory_Entry : Directory_Entry_Type) return VString;
   function Full_Name (Directory_Entry : Directory_Entry_Type) return VString;
   function Kind (Directory_Entry : Directory_Entry_Type) return File_Kind;
-  function Size (Directory_Entry : Directory_Entry_Type) return Interfaces.Integer_64;
+  function Size (Directory_Entry : Directory_Entry_Type) return File_Size;
   function Modification_Time (Directory_Entry : Directory_Entry_Type) return Ada.Calendar.Time
     renames Ada.Directories.Modification_Time;
 

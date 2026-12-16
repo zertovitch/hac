@@ -102,7 +102,7 @@ package body HAC_Sys.Parser.Standard_Functions is
         when SF_Simple_Name_Dir_Entry | SF_Full_Name_Dir_Entry |
              SF_Kind_Dir_Entry | SF_Size_Dir_Entry | SF_Modification_Time_Dir_Entry
           =>
-          Expected (1) := (Directory_Entry_Types => True, others => False);
+          Expected (1) := Dir_Entry_Set or Any_String_Set;
         when SF_Niladic =>
           null;  --  Zero argument -> no argument type to check.
         when SF_File_or_Console_Information =>
@@ -224,10 +224,28 @@ package body HAC_Sys.Parser.Standard_Functions is
             Emit (CD, k_Push_Temp);
             --  `From` is now back at the stack top.
           end if;
+
+        when SF_Simple_Name_Dir_Entry | SF_Full_Name_Dir_Entry |
+             SF_Kind_Dir_Entry | SF_Size_Dir_Entry | SF_Modification_Time_Dir_Entry =>
+          if Actual (1).TYP /= Directory_Entry_Types then
+            --  We don't call "Simple_Name (Directory_Entry : Directory_Entry_Type)", so
+            --  it must be "Simple_Name (Name : String)" or "Simple_Name (Name : VString)".
+            Check_any_String_and_promote_to_VString (CD, Actual (1), False);
+            case Code is
+              when SF_Simple_Name_Dir_Entry       => Code_Adjusted := SF_Simple_Name_String;
+              when SF_Full_Name_Dir_Entry         => Code_Adjusted := SF_Full_Name_String;
+              when SF_Kind_Dir_Entry              => Code_Adjusted := SF_Kind_String;
+              when SF_Size_Dir_Entry              => Code_Adjusted := SF_Size_String;
+              when SF_Modification_Time_Dir_Entry => Code_Adjusted := SF_Modification_Time_String;
+              when others => null;
+            end case;
+          end if;
+
         when SF_Directory_Exists | SF_Exists | SF_File_Exists |
              SF_Get_Env | SF_Get_VM_Variable =>
           --  Get_Env ("PATH")  becomes  Get_Env (+"PATH")
           Check_any_String_and_promote_to_VString (CD, Actual (1), False);
+
         when SF_String_Literal_to_VString =>
           --  Explicit call to the `To_VString` function, identical to the unary "+".
           --  See Simple_Expression in Parser.Expressions

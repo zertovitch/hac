@@ -17,6 +17,29 @@ procedure OS_Env is
     Assert (not (Get_Env ("absurd") = "bla_bla"), +"Compiler bug [OS_Env.Simple, D]");
   end Simple;
 
+  procedure File_and_Directory_Name_Operations is
+  begin
+    Assert 
+      (Simple_Name (".." & Directory_Separator & "src" & Directory_Separator & "hat.ads") = "hat.ads",
+       +"Compiler bug [OS_Env.File_and_Directory_Name_Operations, A]");
+    Assert
+      (Full_Name (".." & Directory_Separator & "test" & Directory_Separator & "os_env.adb") =
+       Full_Name (+"os_env.adb"),
+       +"Compiler bug [OS_Env.File_and_Directory_Name_Operations, B]");
+    Assert
+      (Kind (".." & Directory_Separator & "test" & Directory_Separator & "os_env.adb") =
+       Kind (+"os_env.adb"),
+       +"Compiler bug [OS_Env.File_and_Directory_Name_Operations, C]");
+    Assert
+      (Size (".." & Directory_Separator & "test" & Directory_Separator & "os_env.adb") =
+       Size (+"os_env.adb"),
+       +"Compiler bug [OS_Env.File_and_Directory_Name_Operations, D]");
+    Assert
+      (Day (Modification_Time (".." & Directory_Separator & "test" & Directory_Separator & "os_env.adb")) =
+       Day (Modification_Time (+"os_env.adb")),
+       +"Compiler bug [OS_Env.File_and_Directory_Name_Operations, E]");
+  end File_and_Directory_Name_Operations;
+
   procedure Directory_Iterators is
 
     --  The package HAT provides search facilities that are semantically identical
@@ -56,5 +79,6 @@ procedure OS_Env is
 
 begin
   Simple;
+  File_and_Directory_Name_Operations;
   Directory_Iterators;
 end OS_Env;

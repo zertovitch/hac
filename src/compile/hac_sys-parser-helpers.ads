@@ -318,18 +318,19 @@ package HAC_Sys.Parser.Helpers is
 
   function Singleton (t : Typen) return Typ_Set with Inline;
 
-  Numeric_Typ_Set  : constant Typ_Set := (Numeric_Typ         => True, others => False);
-  Bools_Set        : constant Typ_Set := (Bools               => True, others => False);
-  Chars_Set        : constant Typ_Set := (Chars               => True, others => False);
-  Ints_Set         : constant Typ_Set := (Ints                => True, others => False);
-  Floats_Set       : constant Typ_Set := (Floats              => True, others => False);
-  Arrays_Set       : constant Typ_Set := (Arrays              => True, others => False);
-  VStrings_Set     : constant Typ_Set := (VStrings            => True, others => False);
-  Times_Set        : constant Typ_Set := (Times               => True, others => False);
-  Durations_Set    : constant Typ_Set := (Durations           => True, others => False);
-  Text_Files_Set   : constant Typ_Set := (Text_Files          => True, others => False);
-  Str_Lit_Set      : constant Typ_Set := (String_Literals     => True, others => False);
-  Str_as_VStr_Set  : constant Typ_Set := (Strings_as_VStrings => True, others => False);
+  Numeric_Typ_Set  : constant Typ_Set := (Numeric_Typ           => True, others => False);
+  Bools_Set        : constant Typ_Set := (Bools                 => True, others => False);
+  Chars_Set        : constant Typ_Set := (Chars                 => True, others => False);
+  Ints_Set         : constant Typ_Set := (Ints                  => True, others => False);
+  Floats_Set       : constant Typ_Set := (Floats                => True, others => False);
+  Arrays_Set       : constant Typ_Set := (Arrays                => True, others => False);
+  VStrings_Set     : constant Typ_Set := (VStrings              => True, others => False);
+  Times_Set        : constant Typ_Set := (Times                 => True, others => False);
+  Durations_Set    : constant Typ_Set := (Durations             => True, others => False);
+  Text_Files_Set   : constant Typ_Set := (Text_Files            => True, others => False);
+  Dir_Entry_Set    : constant Typ_Set := (Directory_Entry_Types => True, others => False);
+  Str_Lit_Set      : constant Typ_Set := (String_Literals       => True, others => False);
+  Str_as_VStr_Set  : constant Typ_Set := (Strings_as_VStrings   => True, others => False);
 
   Standard_Set                : constant Typ_Set := (Standard_Typ => True, others => False);
   PCode_Atomic_Comparable_Typ : constant Typ_Set := Discrete_Typ or Numeric_Typ_Set or VStrings_Set;
