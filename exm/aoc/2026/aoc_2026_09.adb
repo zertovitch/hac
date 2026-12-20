@@ -340,6 +340,11 @@ begin
 
   Do_Part_1;
   if n <= dfs_max then
+    --  ^ For the large inputs, a localized DFS with detection of local cycles
+    --    and the elimination of the related tiles seems to be the way to go.
+    --
+    --    Citation of someone who did *all* AoC puzzles (since the first on in 2015):
+    --    "This is easily the worst experience I’ve had with an AoC puzzle."
     Do_Part_2;
   end if;
 

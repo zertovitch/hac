@@ -191,6 +191,13 @@ begin
   Read_Data;
   
   if n < max_dumb then
+    --  Part 2 is possibly a 2 ** n tree of numbers. 
+    --  Each of them must be tracked because there might be overlaps:
+    --  you have to avoid double-counting.
+    --  The input data is kind enough and obviously the possible numbers
+    --  sit in intervals, so you need only to track intervals (and duplicate,
+    --  merge them, etc.).
+    --
     Do_Part_2;
   end if;
 

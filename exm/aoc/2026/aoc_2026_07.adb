@@ -1060,6 +1060,8 @@ procedure AoC_2026_07 is
 begin
   Read_Data;
   Do_Part_1;
+  --  Part 2 is about finding the coordinates for point X.
+  --  The appropriate solution is to solve the corresponding linear equation system.
 
   if compiler_test_mode then
     if res (part_1) /= Argument (1) then
