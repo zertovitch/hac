@@ -308,12 +308,9 @@ package body HAC_Sys.PCode.Interpreter is
     procedure Do_HAT_Procedure is
       Code : constant SP_Code := SP_Code'Val (ND.IR.X);
       Curr_TCB : Task_Control_Block renames ND.TCB (ND.CurTask);
-      Top_Item      : General_Register renames ND.S (Curr_TCB.T);
+      Top_Item     : General_Register renames ND.S (Curr_TCB.T);
       Top_M_1_Item : General_Register renames ND.S (Curr_TCB.T - 1);
       Top_M_2_Item : General_Register renames ND.S (Curr_TCB.T - 2);
-      Top_M_3_Item : General_Register renames ND.S (Curr_TCB.T - 3);
-      Top_M_4_Item : General_Register renames ND.S (Curr_TCB.T - 4);
-      Top_M_5_Item : General_Register renames ND.S (Curr_TCB.T - 5);
       use HAT.VStr_Pkg;
       use type Defs.HAC_Integer;
       Lines : Ada.Text_IO.Positive_Count;
@@ -364,15 +361,21 @@ package body HAC_Sys.PCode.Interpreter is
         when SP_Set_Exit_Status  => HAT.Set_Exit_Status (Integer (Top_Item.I));
 
         when SP_Start_Search =>
-          Switch_to_Directory_Searches (ND.S (Defs.Index (Top_M_5_Item.I)));
-          HAT.Start_Search
-             (Search    => ND.S (Defs.Index (Top_M_5_Item.I)).search.all,
-              Directory => Top_M_4_Item.V,
-              Pattern   => Top_M_3_Item.V,
-              Filter    =>
-                (HAT.Directory     => Top_M_2_Item.I /= 0,
-                 HAT.Ordinary_File => Top_M_1_Item.I /= 0,
-                 HAT.Special_File  => Top_Item.I /= 0));
+          declare
+            Top_M_3_Item : General_Register renames ND.S (Curr_TCB.T - 3);
+            Top_M_4_Item : General_Register renames ND.S (Curr_TCB.T - 4);
+            Top_M_5_Item : General_Register renames ND.S (Curr_TCB.T - 5);
+          begin
+            Switch_to_Directory_Searches (ND.S (Defs.Index (Top_M_5_Item.I)));
+            HAT.Start_Search
+              (Search    => ND.S (Defs.Index (Top_M_5_Item.I)).search.all,
+               Directory => Top_M_4_Item.V,
+               Pattern   => Top_M_3_Item.V,
+               Filter    =>
+                 (HAT.Directory     => Top_M_2_Item.I /= 0,
+                  HAT.Ordinary_File => Top_M_1_Item.I /= 0,
+                  HAT.Special_File  => Top_Item.I /= 0));
+          end;
 
         when SP_End_Search   =>
           Check_Discriminant_Type (ND.S (Defs.Index (Top_Item.I)), Defs.Search_Types);
